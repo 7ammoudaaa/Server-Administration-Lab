@@ -1,2 +1,15 @@
-# Server-Administration-Lab
-Hands-on Linux server administration lab on AlmaLinux 9 and VMware Workstation
+# Linux Server Administration Lab - AlmaLinux 9
+
+Personal lab built while studying Systems and Networks at OFPPT (ISTA Nador).
+
+## Status
+In progress
+
+## Environment
+- VMware Workstation
+- AlmaLinux 9
+
+## Labs
+| Lab | Topic | Status |
+|-----|-------|--------|
+| 01 | Basic configuration (hostname, network, SELinux, firewalld) | In progress |
