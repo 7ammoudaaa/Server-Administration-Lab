@@ -15,8 +15,6 @@ In progress
 |-----|-------|--------|
 | 01 | Basic configuration (hostname, network, SELinux, firewalld) | In progress |
 
-# Chapter 01 - Configuration de base
-
 ## 1. Network topology
 This is the lab we are going to build: two Linux servers, one Linux client and one Windows client.
 
@@ -47,7 +45,7 @@ sudo rm -f /etc/ssh/ssh_host_*       # remove SSH host keys
 sudo poweroff                        # shut down before cloning
 ```
 
-![Prepare for cloning|520](screenshots/04-prepare-clone.png)
+![Prepare for cloning](screenshots/04-prepare-clone.png)
 
 ## 5. Cloning
 Creating a full clone of SRV1 to build the second server, SRV2.
@@ -75,13 +73,6 @@ hostnamectl                          # verify
 ![Hostname](screenshots/07-hostname.png)
 
 ## 8. Network interfaces
-Listing the network interfaces to identify the adapter connected to VMnet1.
-
-```bash
-nmcli d
-```
-
-![Network interfaces](screenshots/08-network-interfaces.png)## 8. Network interfaces
 Listing the network interfaces to identify the adapter connected to VMnet1.
 
 ```bash
