@@ -122,3 +122,23 @@ ping -c 3 192.168.1.20   # CLI1
 ```
 
 ![Ping test](Screenshots/11-ping-test.png)
+
+## 12. Windows static IP
+A static IP address is configured on the Windows 10 client.
+
+1. Press `Windows + R`, type the command below and press Enter to open Network Connections:
+
+```text
+ncpa.cpl
+```
+
+2. Right-click **Ethernet** > **Properties** > **Internet Protocol Version 4 (TCP/IPv4)**.
+3. Set the address:
+
+| Setting | Value |
+|---------|-------|
+| IP address | 192.168.1.21 |
+| Subnet mask | 255.255.255.0 |
+| Default gateway | 192.168.1.1 |
+
+![Windows IP](Screenshots/12-windows-ip.png)
