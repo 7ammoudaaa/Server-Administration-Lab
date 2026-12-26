@@ -18,14 +18,14 @@ In progress
 ## 1. Network topology
 This is the lab we are going to build: two Linux servers, one Linux client and one Windows client.
 
-![Network topology](screenshots/01-topology.png)
+![Network topology](Screenshots/01-topology.png)
 
 ## 2. Network cards
 The first step is to add two network adapters to the Linux virtual machine:
 - NAT: gives the machine internet access for updates.
 - VMnet1: connects the machine to the lab's virtual switch.
 
-![Network cards](screenshots/02-network-cards.png)
+![Network cards](Screenshots/02-network-cards.png)
 
 ## 3. System update
 Updated the AlmaLinux virtual machine before cloning it, so that all clones start up to date.
@@ -34,7 +34,7 @@ Updated the AlmaLinux virtual machine before cloning it, so that all clones star
 sudo dnf update -y
 ```
 
-![System update](screenshots/03-system-update.png)
+![System update](Screenshots/03-system-update.png)
 
 ## 4. Prepare the machine for cloning
 Before cloning, the machine ID and SSH host keys are removed so that each clone generates its own. The machine is then powered off.
@@ -45,21 +45,21 @@ sudo rm -f /etc/ssh/ssh_host_*       # remove SSH host keys
 sudo poweroff                        # shut down before cloning
 ```
 
-![Prepare for cloning](screenshots/04-prepare-clone.png)
+![Prepare for cloning](Screenshots/04-prepare-clone.png)
 
 ## 5. Cloning
 Creating a full clone of SRV1 to build the second server, SRV2.
 
-![Clone wizard](screenshots/05-clone-wizard.png)
+![Clone wizard](Screenshots/05-clone-wizard.png)
 
 SRV2 and CLI1 were created as full clones of SRV1.
 
-![Clones](screenshots/05-clones.png)
+![Clones](Screenshots/05-clones.png)
 
 ## 6. Windows client
 A Windows 10 virtual machine, CLI2-WIN10 (PC2 in the topology), is added as the Windows client and connected to VMnet1.
 
-![Windows client](screenshots/06-windows-client.png)
+![Windows client](Screenshots/06-windows-client.png)
 
 ## 7. Hostname
 Each Linux clone is given its own hostname.
@@ -70,7 +70,7 @@ sudo hostnamectl set-hostname CLI1   # on CLI1
 hostnamectl                          # verify
 ```
 
-![Hostname](screenshots/07-hostname.png)
+![Hostname](Screenshots/07-hostname.png)
 
 ## 8. Network interfaces
 Listing the network interfaces to identify the adapter connected to VMnet1.
@@ -79,7 +79,7 @@ Listing the network interfaces to identify the adapter connected to VMnet1.
 nmcli d
 ```
 
-![Network interfaces](screenshots/08-network-interfaces.png)
+![Network interfaces](Screenshots/08-network-interfaces.png)
 
 ## 9. Static IP address
 A static IP address (192.168.1.10/24, gateway 192.168.1.1) is configured on the VMnet1 adapter (ens224) with nmtui.
@@ -88,7 +88,7 @@ A static IP address (192.168.1.10/24, gateway 192.168.1.1) is configured on the 
 sudo nmtui
 ```
 
-![Static IP](screenshots/09-static-ip.png)
+![Static IP](Screenshots/09-static-ip.png)
 
 ## 10. IP verification
 The static IP address is activated and checked on each Linux machine.
@@ -105,13 +105,13 @@ ip a show ens224
 ```
 
 ### SRV1
-![SRV1 IP check](screenshots/10-ip-check-srv1.png)
+![SRV1 IP check](Screenshots/10-ip-check-srv1.png)
 
 ### SRV2
-![SRV2 IP check](screenshots/10-ip-check-srv2.png)
+![SRV2 IP check](Screenshots/10-ip-check-srv2.png)
 
 ### CLI1
-![CLI1 IP check](screenshots/10-ip-check-cli1.png)
+![CLI1 IP check](Screenshots/10-ip-check-cli1.png)
 
 ## 11. Connectivity test
 From SRV1, ping SRV2 and CLI1 to check that the machines communicate over VMnet1.
@@ -121,4 +121,4 @@ ping -c 3 192.168.1.11   # SRV2
 ping -c 3 192.168.1.20   # CLI1
 ```
 
-![Ping test](screenshots/11-ping-test.png)
+![Ping test](Screenshots/11-ping-test.png)
