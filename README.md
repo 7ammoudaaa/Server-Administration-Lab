@@ -8,6 +8,7 @@ In progress
 ## Environment
 - VMware Workstation
 - AlmaLinux 9
+- Windows 10
 
 ## Labs
 | Lab | Topic | Status |
