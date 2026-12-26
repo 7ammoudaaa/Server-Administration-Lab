@@ -14,3 +14,8 @@ In progress
 | Lab | Topic | Status |
 |-----|-------|--------|
 | 01 | Basic configuration (hostname, network, SELinux, firewalld) | In progress |
+
+## 1. Lab setup
+Created the virtual machines in VMware Workstation.
+
+![Lab setup](screenshots/01-lab-setup.png)
