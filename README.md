@@ -142,3 +142,124 @@ ncpa.cpl
 | Default gateway | 192.168.1.1 |
 
 ![Windows IP](Screenshots/12-windows-ip.png)
+
+## 14. Ping from Windows to Linux
+The ping from the Windows client to SRV1 succeeds.
+
+```text
+ping 192.168.1.10
+```
+
+![Windows ping](Screenshots/14-windows-ping.png)
+
+## 15. Firewall status on SRV1
+firewalld is active and running, so the ping is allowed without stopping the firewall.
+
+```bash
+sudo systemctl status firewalld
+```
+
+![Firewalld status](Screenshots/15-firewalld-status.png)
+
+## SELinux - Theory
+**SELinux** (Security-Enhanced Linux) is a security layer that controls what each program is allowed to access, even if the normal file permissions allow it.
+
+| Mode | Behaviour |
+|------|-----------|
+| Enforcing | Blocks forbidden actions and logs them |
+| Permissive | Does not block, only logs |
+| Disabled | SELinux is off |
+
+- **Temporary change:** `setenforce 0` (Permissive), lost after a reboot.
+- **Permanent change:** edit `/etc/selinux/config`, then reboot.
+## 16. SELinux status
+SELinux is a security system that controls what each program is allowed to do. First, its current mode is checked.
+
+```bash
+getenforce
+```
+
+![SELinux status](Screenshots/16-selinux-status.png)
+
+## 17. Disable SELinux temporarily
+Permissive mode until the next reboot.
+
+```bash
+sudo setenforce 0
+getenforce
+```
+
+![SELinux temporary](Screenshots/17-selinux-temporary.png)
+
+## 18. Disable SELinux permanently
+Set SELINUX=disabled, then reboot.
+
+```bash
+sudo gedit /etc/selinux/config
+sudo reboot
+```
+
+![SELinux config](Screenshots/18-selinux-config.png)
+
+## 19. SELinux verification
+SELinux is now disabled.
+
+```bash
+getenforce
+```
+
+![SELinux disabled](Screenshots/19-selinux-disabled.png)
+
+## Firewalld - Theory
+firewalld is the firewall of the server. It controls which incoming traffic is allowed, using zones (sets of rules) and services (what is allowed).
+
+## 20. Firewall state
+Check that firewalld is running and which zone is the default.
+
+```bash
+sudo firewall-cmd --state
+sudo firewall-cmd --get-default-zone
+```
+
+![Firewall state](Screenshots/20-firewall-state.png)
+
+## 21. Add a service
+Without --permanent a rule is temporary. With it, the rule is saved and applied after a reload. The course uses rtmp; it is not available on this server, so http is used.
+
+```bash
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-services
+```
+
+![Add service](Screenshots/21-firewall-add-service.png)
+
+## 22. Remove a service
+The service is removed from the permanent rules, then the firewall is reloaded.
+
+```bash
+sudo firewall-cmd --remove-service=http --permanent
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-services
+```
+
+![Remove service](Screenshots/22-firewall-remove-service.png)
+
+## 23. FirewallD - Basic commands
+
+| Command                                       | What it does                                     |
+| --------------------------------------------- | ------------------------------------------------ |
+| `dnf install firewalld -y`                    | Installs firewalld                               |
+| `firewall-cmd --get-zones`                    | Lists the available zones                        |
+| `firewall-cmd --get-default-zone`             | Shows the default zone                           |
+| `firewall-cmd --get-active-zones`             | Shows the zones in use                           |
+| `firewall-cmd --state`                        | Shows if firewalld is running                    |
+| `firewall-cmd --reload`                       | Reloads the rules without restarting the service |
+| `firewall-cmd --add-service=rtmp`             | Allows a service temporarily                     |
+| `firewall-cmd --add-service=rtmp --permanent` | Saves the rule (active after reload)             |
+| `firewall-cmd --remove-service=rtmp`          | Removes a service temporarily                    |
+| `systemctl start firewalld`                   | Starts firewalld now                             |
+| `systemctl stop firewalld`                    | Stops firewalld now                              |
+| `systemctl status firewalld`                  | Shows the service status                         |
+| `systemctl enable firewalld`                  | Starts firewalld automatically at boot           |
+| `systemctl disable firewalld`                 | Does not start firewalld at boot                 |
